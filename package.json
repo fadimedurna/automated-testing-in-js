@@ -1,6 +1,7 @@
 {
   "name": "automated-testing-in-js",
   "version": "1.0.0",
+  "type": "commonjs",
   "description": "Defense tasks for JavaScript automated testing program in EPAM Campus",
   "main": "index.js",
   "scripts": {
