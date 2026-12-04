@@ -17,8 +17,12 @@ playwright-report/
 .DS_Store
 Thumbs.db
 
-#Coverage reports during testing
+# Unit-Test Coverage reports
 coverage/
 
-# Test reports
+# Unit-Test reports
 mochawesome-report/
+
+# UI Test Allure results and report
+allure-results/
+allure-report/
