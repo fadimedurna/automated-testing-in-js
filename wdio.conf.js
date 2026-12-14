@@ -25,7 +25,7 @@ exports.config = {
   //
 
   // ToDo: define location for spec files here
-  specs: ["./test/specs/**/*.js"],
+  specs: ["./test/features/**/*.feature"],
 
   // Patterns to exclude.
   exclude: [
@@ -122,7 +122,7 @@ exports.config = {
   //
   // Make sure you have the wdio adapter package for the specific framework installed
   // before running any tests.
-  framework: "mocha",
+  framework: "cucumber",
 
   injectGlobals: true,
 
@@ -141,11 +141,10 @@ exports.config = {
   // see also: https://webdriver.io/docs/dot-reporter
   reporters: ["spec", ["allure", { outputDir: "allure-results" }]],
 
-  // Options to be passed to Mocha.
-  // See the full list at http://mochajs.org/
-  mochaOpts: {
-    ui: "bdd", //allows us to use the BDD interface for writing tests(mocha'sdescribe and it functions)
-    timeout: 60000, //tests timeout limitation is set to 60 seconds
+  // Options to be passed to Cucumber.
+  cucumberOpts: {
+    require: ["./test/features/step-definitions/**/*.js"], // require step definition files before executing features
+    timeout: 60000, // <number> (in milliseconds) timeout for step definitions
   },
 
   //
@@ -243,26 +242,14 @@ exports.config = {
    * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
    */
 
-  afterTest: async function (test, context, { passed }) {
-    if (!passed) {
-      const browserName = browser.capabilities.browserName || "browser";
-
-      const safeTitle = test.title.replace(/[^a-z0-9-_]/gi, "_");
-
-      const screenshotDir = path.join(__dirname, "screenshots");
-
-      fs.mkdirSync(screenshotDir, {
-        recursive: true,
-      });
-
-      const screenshotPath = path.join(
-        screenshotDir,
-        `${browserName}-${safeTitle}-${Date.now()}.png`,
+  /* Hook that gets executed after a step (in Cucumber only)
+   * which takes screenshot if the step fails and saves it to the screenshots folder
+   */
+  afterStep: async function (step, scenario, result) {
+    if (!result.passed) {
+      await browser.saveScreenshot(
+        `./screenshots/failed-step-${Date.now()}.png`,
       );
-
-      await browser.saveScreenshot(screenshotPath);
-
-      console.log(`Screenshot saved: ${screenshotPath}`);
     }
   },
 
