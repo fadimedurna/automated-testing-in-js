@@ -1,25 +1,17 @@
-describe("Checkbox Page Tests", () => {
+const CheckboxesPage = require("../pageobjects/checkboxes.page.js");
+
+describe("Checkbox functionality", () => {
   it("should select the first checkbox", async () => {
-    await browser.url("/checkboxes");
+    await CheckboxesPage.openCheckboxesPage();
+    await CheckboxesPage.selectCheckbox(0);
 
-    const firstCheckbox = await $('input[type="checkbox"]:first-of-type');
-
-    await firstCheckbox.click();
-
-    const isSelected = await firstCheckbox.isSelected();
-
-    await expect(isSelected).toBe(true);
+    expect(await CheckboxesPage.checkboxes[0].isSelected()).toBe(true);
   });
 
   it("should deselect the second checkbox", async () => {
-    await browser.url("/checkboxes");
+    await CheckboxesPage.openCheckboxesPage();
+    await CheckboxesPage.deselectCheckbox(1);
 
-    const secondCheckbox = await $('(//input[@type="checkbox"])[2]');
-
-    await secondCheckbox.click();
-
-    const isSelected = await secondCheckbox.isSelected();
-
-    await expect(isSelected).toBe(false);
+    expect(await CheckboxesPage.checkboxes[1].isSelected()).toBe(false);
   });
 });

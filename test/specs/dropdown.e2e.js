@@ -1,11 +1,10 @@
-describe("Dropdown Page Tests", () => {
-  it("should select Option 2 from the dropdown", async () => {
-    await browser.url("/dropdown");
+const DropdownPage = require("../pageobjects/dropdown.page.js");
 
-    const dropdown = await $("#dropdown");
+describe("Dropdown functionality", () => {
+  it("should select Option 2", async () => {
+    await DropdownPage.openDropdownPage();
+    await DropdownPage.selectOption("2");
 
-    await dropdown.selectByVisibleText("Option 2");
-
-    await expect(dropdown).toHaveValue("2");
+    expect(await DropdownPage.getSelectedOption()).toBe("2");
   });
 });
